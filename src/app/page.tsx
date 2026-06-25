@@ -1,52 +1,67 @@
 import Link from "next/link";
+import ButtonWithIcon from "@/components/ui/button-with-icon";
+import {
+  SiSpring,
+  SiTypescript,
+  SiNextdotjs,
+  SiPostgresql,
+  SiDocker,
+  SiNodedotjs,
+  SiTailwindcss,
+  SiTerraform,
+  SiGithubcopilot,
+} from "react-icons/si";
+import { FaAws } from "react-icons/fa";
 
 const experiences = [
   {
     role: "Software Engineer 1",
     company: "Outcomes®",
-    period: "2025 → PRESENT",
+    period: "JUN 2025 → PRESENT",
     description:
-      "Building healthcare software systems. Contributing to patient outcomes through reliable, scalable engineering in a production environment.",
+      "Delivered SMS engagement campaigns for Walgreens reaching 120,000+ patients through rules engine work and end-to-end validation. Built a generic receiver API to unify Twilio and Sinch delivery reports, and shipped a Spring Batch replay service that recovered 100,000+ messages during infrastructure outages.",
   },
   {
-    role: "Software Engineer Intern",
+    role: "Software Engineering Intern",
     company: "Outcomes®",
-    period: "2024",
+    period: "JAN 2025 → JUN 2025",
     description:
-      "Gained hands-on experience in healthcare software development, contributing to production systems and engineering workflows.",
+      "Productionised an AI classification system on Amazon Bedrock that Walgreens uses to classify inbound messages from 1M+ patients. Improved model accuracy by 85% via a reinforced LLM training pipeline, cut manual review effort by 80%, and wired output into SQS and SFTP pipelines for automated downstream actions.",
   },
   {
     role: "Software Engineering Intern",
     company: "Boeing",
-    period: "2023",
+    period: "MAY 2024 → JUL 2024",
     description:
-      "Developed software solutions within the aerospace and defense sector, working within large-scale engineering teams.",
+      "Built a GenAI-driven RAG chatbot for lab automation that cut response times by 50%. Optimised processing with a GPU-accelerated library (30% faster execution) and automated software installation via batch scripting — reducing environment setup time by 92%.",
   },
   {
     role: "Frontend Developer",
     company: "BroadBITS",
     period: "2023",
     description:
-      "Built responsive frontend interfaces for cybersecurity products, focusing on usability and performance.",
+      "Built interfaces for cybersecurity products — responsive, fast, and designed to not confuse the people using them.",
   },
   {
     role: "Web Dev Domain Head",
     company: "Research Society MIT Manipal",
     period: "2022 → 2024",
     description:
-      "Led web development initiatives, mentored students in full-stack development, and drove technical projects for the research society.",
+      "Led the web development wing, mentored juniors getting into full-stack development, and shipped internal projects. One of the best decisions I made in college.",
   },
 ];
 
 const skills = [
-  { tag: "01", name: "Java / Spring Boot" },
-  { tag: "02", name: "TypeScript" },
-  { tag: "03", name: "React / Next.js" },
-  { tag: "04", name: "PostgreSQL" },
-  { tag: "05", name: "Docker" },
-  { tag: "06", name: "REST APIs" },
-  { tag: "07", name: "Node.js" },
-  { tag: "08", name: "Tailwind CSS" },
+  { tag: "01", name: "Java / Spring Boot", Icon: SiSpring },
+  { tag: "02", name: "TypeScript", Icon: SiTypescript },
+  { tag: "03", name: "React / Next.js", Icon: SiNextdotjs },
+  { tag: "04", name: "PostgreSQL", Icon: SiPostgresql },
+  { tag: "05", name: "Docker", Icon: SiDocker },
+  { tag: "06", name: "Node.js", Icon: SiNodedotjs },
+  { tag: "07", name: "Tailwind CSS", Icon: SiTailwindcss },
+  { tag: "08", name: "Terraform", Icon: SiTerraform },
+  { tag: "09", name: "AWS", Icon: FaAws },
+  { tag: "10", name: "GitHub Copilot", Icon: SiGithubcopilot },
 ];
 
 export default function Home() {
@@ -67,10 +82,10 @@ export default function Home() {
           </h1>
 
           <p className="text-lg text-on-surface-variant max-w-xl leading-relaxed mb-8">
-            Software engineer building scalable systems and intuitive
-            interfaces. Currently at{" "}
-            <span className="text-on-surface font-semibold">Outcomes®</span>{" "}
-            delivering healthcare software. Sharing the journey at{" "}
+            Backend engineer at{" "}
+            <span className="text-on-surface font-semibold">Outcomes®</span>
+            , working on systems that scale. I also teach software engineering
+            publicly on{" "}
             <a
               href="https://instagram.com/jyoti_codes"
               target="_blank"
@@ -78,23 +93,24 @@ export default function Home() {
               className="text-primary hover:text-primary-dim transition-colors"
             >
               @jyoti_codes
-            </a>
-            .
+            </a>{" "}
+            — short-form content that makes the hard stuff actually make sense.
+            No gatekeeping, just good explanations.
           </p>
 
           <div className="flex flex-wrap gap-4">
-            <Link
+            <ButtonWithIcon
+              label="BOOK_A_CALL"
+              href="https://calendly.com/jyotishman-dev544/30min"
+              target="_blank"
+              rel="noopener noreferrer"
+              variant="solid"
+            />
+            <ButtonWithIcon
+              label="~/projects"
               href="/projects"
-              className="bg-primary text-on-primary font-mono text-[11px] tracking-widest uppercase px-6 py-3 rounded-md hover:bg-primary-dim transition-colors"
-            >
-              ~/projects
-            </Link>
-            <Link
-              href="/terminal"
-              className="glass-panel rounded-md text-primary font-mono text-[11px] tracking-widest uppercase px-6 py-3 hover:bg-primary hover:text-on-primary transition-all duration-300"
-            >
-              ~/terminal
-            </Link>
+              variant="outline"
+            />
           </div>
         </div>
       </section>
@@ -118,12 +134,12 @@ export default function Home() {
           </span>
           <div className="w-px h-4 bg-outline-variant hidden md:block" />
           <span className="font-mono text-xs text-on-surface-variant hidden md:block">
-            LOCATION: <span className="text-on-surface">Gurugram, IN</span>
+            LOCATION: <span className="text-on-surface">Bangalore, IN</span>
           </span>
           <div className="w-px h-4 bg-outline-variant hidden md:block" />
           <span className="font-mono text-xs text-on-surface-variant hidden md:block">
             OPEN_TO:{" "}
-            <span className="text-primary">INTERESTING_PROBLEMS</span>
+            <span className="text-primary">GOOD_CONVERSATIONS</span>
           </span>
         </div>
       </section>
@@ -172,15 +188,13 @@ export default function Home() {
           TECH_STACK
         </h2>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
           {skills.map((skill) => (
             <div
               key={skill.name}
-              className="bg-surface-container border border-outline-variant rounded-md px-4 py-3 flex items-center gap-3 hover:border-primary/50 transition-colors group"
+              className="bg-black/30 backdrop-blur-md border border-white/8 rounded-md px-4 py-3 flex items-center gap-3 hover:border-white/25 transition-colors group"
             >
-              <span className="font-mono text-xs text-primary/60 group-hover:text-primary transition-colors">
-                {skill.tag}
-              </span>
+              <skill.Icon className="text-on-surface-variant/50 group-hover:text-primary transition-colors shrink-0" size={15} />
               <span className="text-sm text-on-surface-variant group-hover:text-on-surface transition-colors">
                 {skill.name}
               </span>
@@ -189,27 +203,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Education */}
-      <section className="px-6 pb-24 max-w-7xl mx-auto w-full">
-        <h2 className="font-mono text-[11px] tracking-widest text-primary uppercase mb-8 flex items-center gap-2">
-          <span className="w-1 h-1 bg-primary" />
-          EDUCATION
-        </h2>
-
-        <div className="glass-panel p-6 flex flex-col md:flex-row justify-between items-start gap-4">
-          <div>
-            <div className="text-base font-bold text-on-surface mb-1">
-              B.Tech — Information Technology
-            </div>
-            <div className="text-sm text-on-surface-variant">
-              Minor in Big Data &middot; Manipal Institute of Technology
-            </div>
-          </div>
-          <div className="font-mono text-xs text-primary whitespace-nowrap shrink-0">
-            2021 → 2025
-          </div>
-        </div>
-      </section>
     </div>
   );
 }

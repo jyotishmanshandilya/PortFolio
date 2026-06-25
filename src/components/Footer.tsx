@@ -25,7 +25,7 @@ const metrics = [
 
 export default function Footer() {
   return (
-    <footer className="w-full border-t border-outline-variant/20 bg-surface-container-lowest">
+    <footer className="w-full border-t border-white/8 bg-black/50 backdrop-blur-2xl relative z-10">
       <div className="max-w-7xl mx-auto px-6 pt-10 pb-6">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-10">
           <div className="flex flex-col gap-1.5">

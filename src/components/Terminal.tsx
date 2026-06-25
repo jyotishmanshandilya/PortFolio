@@ -44,7 +44,7 @@ const COMMANDS: Record<string, () => string[]> = {
     "",
     "  Name       Jyotishman Shandilya",
     "  Role       Software Engineer 1 @ Outcomes®",
-    "  Location   Gurugram, India  [28.61° N, 77.21° E]",
+    "  Location   Bangalore, India  [12.97° N, 77.59° E]",
     "  Instagram  @jyoti_codes",
     "  Focus      Full-stack systems & intuitive interfaces",
     "",
@@ -57,32 +57,37 @@ const COMMANDS: Record<string, () => string[]> = {
 
   experience: () => [
     "",
-    "  ┌─ WORK_HISTORY ─────────────────────────────────────┐",
+    "  ┌─ WORK_HISTORY ─────────────────────────────────────────────┐",
     "",
-    "  [2025 → NOW]  Software Engineer 1",
-    "                Outcomes® — Healthcare Software",
-    "                Building patient-outcomes systems.",
-    "                Production engineering, scalable APIs.",
+    "  [JUN 2025 → NOW]  Software Engineer 1 — Outcomes®",
+    "  ─────────────────────────────────────────────────────────────",
+    "  ▸ SMS campaigns for Walgreens → 120,000+ patients reached",
+    "  ▸ Built unified Twilio + Sinch delivery report receiver API",
+    "  ▸ Spring Batch replay service — recovered 100K+ msgs",
+    "    during production infrastructure outages",
     "",
-    "  [2024]        Software Engineer Intern",
-    "                Outcomes® — Healthcare Software",
-    "                First industry role. Shipped to prod.",
+    "  [JAN–JUN 2025]    Software Engineering Intern — Outcomes®",
+    "  ─────────────────────────────────────────────────────────────",
+    "  ▸ Shipped AI classifier on Amazon Bedrock for Walgreens",
+    "    → classifies inbound messages for 1M+ patients",
+    "  ▸ LLM training pipeline → +85% accuracy, -80% manual review",
+    "  ▸ Integrated SQS + SFTP pipelines for automated actions",
     "",
-    "  [2023]        Software Engineering Intern",
-    "                Boeing — Aerospace & Defense",
-    "                Large-scale engineering teams.",
-    "                Defense-grade software pipelines.",
+    "  [MAY–JUL 2024]    Software Engineering Intern — Boeing",
+    "  ─────────────────────────────────────────────────────────────",
+    "  ▸ GenAI RAG chatbot for lab automation → -50% response time",
+    "  ▸ GPU-accelerated processing → -30% execution time",
+    "  ▸ Batch scripting for SW installs → -92% setup time",
     "",
-    "  [2023]        Frontend Developer",
-    "                BroadBITS — Cybersecurity",
-    "                Responsive UIs for security products.",
+    "  [2023]            Frontend Developer — BroadBITS",
+    "  ─────────────────────────────────────────────────────────────",
+    "  ▸ Responsive UIs for cybersecurity products",
     "",
-    "  [2022–2024]   Web Dev Domain Head",
-    "                Research Society, MIT Manipal",
-    "                Led dev initiatives. Mentored 20+ students.",
-    "                Shipped internal tooling for the society.",
+    "  [2022–2024]       Web Dev Domain Head — Research Society MIT",
+    "  ─────────────────────────────────────────────────────────────",
+    "  ▸ Led web dev wing, mentored 20+ students",
     "",
-    "  └────────────────────────────────────────────────────┘",
+    "  └────────────────────────────────────────────────────────────┘",
     "",
   ],
 
@@ -466,17 +471,17 @@ export default function Terminal() {
 
   const lineColor = (type: LineType) => {
     switch (type) {
-      case "input":   return "text-on-surface";
-      case "system":  return "text-primary font-bold";
+      case "input":   return "text-white font-medium";
+      case "system":  return "text-[#f08c00] font-bold";
       case "error":   return "text-error";
-      default:        return "text-on-surface-variant";
+      default:        return "text-zinc-200";
     }
   };
 
   return (
     <div
       ref={containerRef}
-      className="flex flex-col h-full font-mono text-sm cursor-text bg-black/30 backdrop-blur-xl"
+      className="flex flex-col h-full font-mono text-sm cursor-text bg-black/50 backdrop-blur-2xl"
       onClick={focusInput}
     >
       {/* output area */}
@@ -493,8 +498,8 @@ export default function Terminal() {
       </div>
 
       {/* input row */}
-      <div className="border-t border-primary/10 px-4 py-3 flex items-center gap-2 bg-black/20 backdrop-blur-sm shrink-0 rounded-b-xl">
-        <span className="text-primary font-bold whitespace-nowrap text-xs">
+      <div className="border-t border-white/10 px-4 py-3 flex items-center gap-2 bg-black/60 backdrop-blur-xl shrink-0 rounded-b-xl">
+        <span className="text-[#f08c00] font-bold whitespace-nowrap text-xs">
           {PROMPT}
         </span>
         <input

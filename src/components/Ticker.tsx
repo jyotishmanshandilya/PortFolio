@@ -11,7 +11,7 @@ export default function Ticker() {
   const doubled = [...stats, ...stats];
 
   return (
-    <div className="w-full border-t border-outline-variant/20 bg-surface-container-lowest/80 backdrop-blur-sm py-4 overflow-hidden">
+    <div className="w-full border-t border-white/8 bg-black/40 backdrop-blur-xl py-4 overflow-hidden relative z-10">
       <div className="animate-ticker items-center gap-12 px-6">
         {doubled.map((stat, i) => (
           <span

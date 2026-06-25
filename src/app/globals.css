@@ -14,17 +14,22 @@
 
   /* Text */
   --color-on-background: #fafafa;
-  --color-on-surface: #fafafa;
-  --color-on-surface-variant: #a1a1aa;
+  --color-on-surface: #ffffff;
+  --color-on-surface-variant: #d4d4d8;
 
-  /* Primary — Soft Violet */
-  --color-primary: #a78bfa;
-  --color-primary-dim: #c4b5fd;
-  --color-primary-container: #7c3aed;
-  --color-on-primary: #0a0012;
-  --color-on-primary-container: #ede9fe;
+  /* Orange — CTA accent */
+  --color-cta: #f08c00;
+  --color-cta-dim: #d47a00;
+  --color-on-cta: #ffffff;
 
-  /* Tertiary — Emerald */
+  /* Primary — White */
+  --color-primary: #ffffff;
+  --color-primary-dim: #d4d4d8;
+  --color-primary-container: #3f3f46;
+  --color-on-primary: #000000;
+  --color-on-primary-container: #fafafa;
+
+  /* Tertiary — Emerald (kept for status indicators) */
   --color-tertiary: #34d399;
   --color-tertiary-container: #065f46;
   --color-on-tertiary: #001a12;
@@ -61,18 +66,12 @@
 
 body {
   background-color: #000000;
-  background-image:
-    radial-gradient(ellipse 50% 42% at 50% 36%, #3b0764 0%, #1e0338 30%, #0a0010 60%, #000000 100%),
-    radial-gradient(ellipse 90% 75% at 50% 36%, #0d0020 0%, #000000 70%);
-  background-repeat: no-repeat, no-repeat;
-  background-size: 100% 100%, 100% 100%;
-  background-attachment: fixed;
 }
 
 ::-webkit-scrollbar { width: 4px; height: 4px; }
 ::-webkit-scrollbar-track { background: #0c0c0f; }
 ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 2px; }
-::-webkit-scrollbar-thumb:hover { background: #a78bfa; }
+::-webkit-scrollbar-thumb:hover { background: #ffffff; }
 * { scrollbar-width: thin; scrollbar-color: #27272a #0c0c0f; }
 
 @keyframes pulse-glow {
@@ -100,15 +99,18 @@ body {
 }
 
 .glass-panel {
-  background: rgba(167, 139, 250, 0.05);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(167, 139, 250, 0.15);
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(28px) saturate(1.4);
+  -webkit-backdrop-filter: blur(28px) saturate(1.4);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 12px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 8px 32px rgba(0, 0, 0, 0.5);
 }
 
 .status-glow {
-  box-shadow: 0 0 8px #a78bfa, 0 0 16px rgba(167, 139, 250, 0.4);
+  box-shadow: 0 0 8px #ffffff, 0 0 16px rgba(255, 255, 255, 0.3);
 }
 
 .no-scrollbar::-webkit-scrollbar { display: none; }

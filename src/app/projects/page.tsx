@@ -1,3 +1,5 @@
+import ButtonWithIcon from "@/components/ui/button-with-icon";
+
 const projects = [
   {
     id: "01",
@@ -21,11 +23,11 @@ const projects = [
   {
     id: "02",
     name: "DASCII",
-    tagline: "Digital marketing and development agency",
+    tagline: "The marketing agency I ran as a college sidequest",
     description:
-      "Full-service brand enhancement agency providing marketing, development, and design to businesses. Building end-to-end digital presences — from strategy to deployment.",
-    tech: ["Next.js", "TypeScript", "Design Systems", "SEO", "Branding"],
-    status: "BUILDING",
+      "Built and ran a design and microfrontend agency in college — worked with real clients including Godrej and House of Shafaq. Handled everything from brand identity to production deployments. Shut it down when I graduated. No regrets.",
+    tech: ["Next.js", "Microfrontends", "Design Systems", "Branding", "TypeScript"],
+    status: "ALUMNI",
     type: "AGENCY",
     link: null,
   },
@@ -46,6 +48,7 @@ const statusColor: Record<string, string> = {
   LIVE: "text-tertiary border-tertiary/30 bg-tertiary/5",
   ACTIVE: "text-primary border-primary/30 bg-primary/5",
   BUILDING: "text-secondary border-secondary/30 bg-secondary/5",
+  ALUMNI: "text-on-surface-variant border-outline-variant/50 bg-surface-container",
 };
 
 export default function Projects() {
@@ -62,9 +65,8 @@ export default function Projects() {
             ~/projects
           </h1>
           <p className="text-base text-on-surface-variant max-w-lg leading-relaxed">
-            Systems I&apos;ve designed, engineered, and shipped. Each one a
-            different problem space — healthcare data, job discovery, agency
-            infrastructure.
+            Things I&apos;ve built, shipped, and learned from. Backend systems,
+            a college agency, and the portfolio you&apos;re looking at right now.
           </p>
         </div>
       </section>
@@ -75,7 +77,7 @@ export default function Projects() {
           {projects.map((project) => (
             <article
               key={project.id}
-              className="bg-surface-container border border-outline-variant rounded-xl hover:border-primary/40 transition-colors duration-300 p-6 md:p-8 group"
+              className="bg-black/30 backdrop-blur-md border border-white/8 rounded-xl hover:border-white/20 transition-colors duration-300 p-6 md:p-8 group"
             >
               <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-4">
                 <div className="flex items-start gap-4">
@@ -112,7 +114,7 @@ export default function Projects() {
                 {project.tech.map((t) => (
                   <span
                     key={t}
-                    className="font-mono text-[11px] text-on-surface-variant/70 bg-surface-container-high border border-outline-variant rounded-sm px-3 py-1"
+                    className="font-mono text-[11px] text-on-surface-variant/70 bg-white/5 backdrop-blur-sm border border-white/8 rounded-sm px-3 py-1"
                   >
                     {t}
                   </span>
@@ -128,20 +130,19 @@ export default function Projects() {
         <div className="glass-panel p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div>
             <p className="font-mono text-[11px] tracking-widest text-primary uppercase mb-2">
-              COLLABORATION_PROTOCOL
+              LET&apos;S_TALK
             </p>
             <p className="text-base text-on-surface-variant">
-              Have an interesting problem to solve? Let&apos;s talk.
+              Working on something interesting? I&apos;m always up for a good conversation.
             </p>
           </div>
-          <a
-            href="https://www.linkedin.com/in/jyotishman-shandilya/"
+          <ButtonWithIcon
+            label="BOOK_A_CALL"
+            href="https://calendly.com/jyotishman-dev544/30min"
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-primary text-on-primary font-mono text-[11px] tracking-widest uppercase px-6 py-3 rounded-md hover:bg-primary-dim transition-colors shrink-0"
-          >
-            CONNECT_VIA_LINKEDIN
-          </a>
+            variant="solid"
+          />
         </div>
       </section>
     </div>

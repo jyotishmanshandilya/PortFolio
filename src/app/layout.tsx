@@ -4,6 +4,7 @@ import "./globals.css";
 import NavBar from "@/components/NavBar";
 import Ticker from "@/components/Ticker";
 import Footer from "@/components/Footer";
+import InteractiveNeuralVortex from "@/components/ui/interactive-neural-vortex-background";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
@@ -31,9 +32,10 @@ export default function RootLayout({
       lang="en"
       className={`${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen flex flex-col bg-background text-on-surface antialiased font-sans">
+      <body className="min-h-screen flex flex-col text-on-surface antialiased font-sans bg-black">
+        <InteractiveNeuralVortex />
         <NavBar />
-        <main className="flex-1 pt-14">{children}</main>
+        <main className="relative flex-1 pt-14">{children}</main>
         <Ticker />
         <Footer />
       </body>
