@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 // ─── V1: Grid Warp ────────────────────────────────────────────────────────────
 function GridWarp() {
@@ -212,7 +212,7 @@ const VARIATIONS = [
 
 // ─── Thumbnail ────────────────────────────────────────────────────────────────
 function Thumb({ Component, selected, onClick, index }: {
-  Component: () => JSX.Element;
+  Component: () => React.ReactElement;
   selected: boolean;
   onClick: () => void;
   index: number;
