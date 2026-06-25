@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Broadcast // Jyotishman Shandilya</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&amp;family=JetBrains+Mono:wght@400;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            background-color: #0A0A0C;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            background-repeat: repeat;
+            background-size: 200px;
+            background-attachment: fixed;
+            opacity: 0.98;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        ::-webkit-scrollbar { width: 4px; height: 4px; }
+        ::-webkit-scrollbar-track { background: #0c0c0f; }
+        ::-webkit-scrollbar-thumb { background: #27272a; }
+        ::-webkit-scrollbar-thumb:hover { background: #a78bfa; }
+        
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .iphone-frame {
+            box-shadow: inset 0 0 20px rgba(167, 139, 250, 0.03);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .iphone-frame:hover {
+            box-shadow: inset 0 0 40px rgba(167, 139, 250, 0.08), 0 0 0 1px #a78bfa;
+        }
+        
+        .glass-panel {
+            background: rgba(167, 139, 250, 0.05);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(167, 139, 250, 0.15);
+        }
+
+        .status-glow {
+            box-shadow: 0 0 8px #a78bfa, 0 0 16px rgba(167, 139, 250, 0.4);
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.2); }
+        }
+        .status-pulse {
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed-dim": "#71717a",
+                        "error-container": "#3b1111",
+                        "surface-tint": "#a78bfa",
+                        "tertiary": "#34d399",
+                        "surface-container-highest": "#1e1e22",
+                        "error": "#ef4444",
+                        "secondary-container": "#27272a",
+                        "on-background": "#fafafa",
+                        "inverse-surface": "#fafafa",
+                        "primary-fixed": "#a78bfa",
+                        "on-primary-container": "#ede9fe",
+                        "on-primary": "#0a0012",
+                        "surface": "#0c0c0f",
+                        "surface-container-high": "#18181b",
+                        "on-tertiary-fixed-variant": "#047857",
+                        "on-tertiary": "#001a12",
+                        "on-tertiary-fixed": "#003318",
+                        "background": "#09090b",
+                        "on-error": "#1a0000",
+                        "surface-variant": "#18181b",
+                        "surface-bright": "#18181b",
+                        "on-surface": "#fafafa",
+                        "surface-container-low": "#0f0f12",
+                        "on-secondary": "#09090b",
+                        "outline-variant": "#27272a",
+                        "primary-container": "#7c3aed",
+                        "on-primary-fixed-variant": "#5b21b6",
+                        "secondary-fixed": "#a1a1aa",
+                        "surface-container-lowest": "#09090b",
+                        "on-surface-variant": "#a1a1aa",
+                        "tertiary-fixed": "#bbf7d0",
+                        "on-secondary-fixed-variant": "#3f3f46",
+                        "tertiary-container": "#065f46",
+                        "inverse-on-surface": "#09090b",
+                        "primary-fixed-dim": "#c4b5fd",
+                        "inverse-primary": "#5b21b6",
+                        "on-tertiary-container": "#bbf7d0",
+                        "on-secondary-container": "#a1a1aa",
+                        "tertiary-fixed-dim": "#6ee7b7",
+                        "outline": "#52525b",
+                        "primary": "#a78bfa",
+                        "on-error-container": "#fca5a5",
+                        "surface-container": "#121215",
+                        "on-secondary-fixed": "#18181b",
+                        "surface-dim": "#0c0c0f",
+                        "on-primary-fixed": "#2e1065",
+                        "secondary": "#71717a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "xl": "48px",
+                        "md": "16px",
+                        "sm": "8px",
+                        "gutter": "1px",
+                        "margin-safe": "24px",
+                        "unit": "4px",
+                        "xs": "4px"
+                    },
+                    "fontFamily": {
+                        "display-md": ["Space Grotesk"],
+                        "body-lg": ["Space Grotesk"],
+                        "body-sm": ["Space Grotesk"],
+                        "code-sm": ["JetBrains Mono"],
+                        "label-caps": ["JetBrains Mono"],
+                        "display-lg": ["Space Grotesk"],
+                        "headline-sm": ["Space Grotesk"],
+                        "code-md": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "display-md": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "code-sm": ["12px", {"lineHeight": "1.4", "fontWeight": "400"}],
+                        "label-caps": ["11px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-sm": ["20px", {"lineHeight": "1.4", "fontWeight": "700"}],
+                        "code-md": ["14px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="text-on-background selection:bg-primary-container selection:text-on-primary-container overflow-x-hidden font-body-sm">
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-lg h-14 bg-surface-dim/90 backdrop-blur-md border-b border-outline-variant/30">
+<div class="text-code-md font-code-md font-bold text-primary tracking-tight">Jyotishman Shandilya</div>
+<nav class="hidden md:flex gap-xl h-full items-center">
+<a class="text-on-surface-variant font-code-md h-full flex items-center px-sm transition-colors duration-150 ease-in-out hover:text-primary hover:bg-surface-variant" href="~/home">~/home</a>
+<a class="text-on-surface-variant font-code-md h-full flex items-center px-sm transition-colors duration-150 ease-in-out hover:text-primary hover:bg-surface-variant" href="~/projects">~/projects</a>
+<a class="text-primary font-bold border-b-2 border-primary h-full flex items-center px-sm transition-colors duration-150 ease-in-out hover:bg-surface-variant" href="~/broadcast">~/broadcast</a>
+</nav>
+<div class="flex items-center gap-sm">
+<div class="w-1.5 h-1.5 bg-primary status-glow status-pulse"></div>
+<span class="text-label-caps font-label-caps text-primary opacity-90">SYS_ONLINE</span>
+</div>
+</header>
+<main class="pt-32 min-h-screen flex flex-col">
+<!-- Broadcast Header Section -->
+<section class="px-lg mb-24 max-w-7xl mx-auto w-full">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-xl">
+<div class="lg:col-span-8 flex flex-col gap-md border-l border-primary/20 pl-lg">
+<div>
+<h2 class="text-label-caps font-label-caps text-primary mb-xs flex items-center gap-2">
+<span class="w-1 h-1 bg-primary"></span>
+                        TRANSMISSION_FEED_01
+                    </h2>
+<h1 class="text-display-lg font-display-lg mb-sm text-on-surface">@jyoti_codes</h1>
+<p class="text-body-lg font-body-lg text-on-surface-variant max-w-2xl leading-relaxed">Educational software engineering content, hardware reviews, and late-night coding sessions. High-density knowledge delivered via the visual terminal.</p>
+</div>
+</div>
+<div class="lg:col-span-4 flex items-end justify-start lg:justify-end">
+<a class="glass-panel text-primary px-lg py-md text-label-caps font-label-caps flex items-center gap-sm hover:bg-primary hover:text-on-primary transition-all duration-300 active:scale-95 group" href="https://instagram.com" target="_blank">
+<span class="material-symbols-outlined text-[20px] group-hover:rotate-12 transition-transform">play_circle</span>
+                    WATCH ON INSTAGRAM
+                </a>
+</div>
+</div>
+</section>
+<!-- Gallery Section: Asymmetrical Kinetic Spacing -->
+<section class="flex-grow flex flex-col justify-center mb-24">
+<div class="flex overflow-x-auto no-scrollbar gap-12 px-lg pb-12 snap-x snap-mandatory">
+<!-- Frame 1 -->
+<div class="snap-center flex-shrink-0 w-[320px] aspect-[9/19.5] bg-surface-container/50 border border-outline-variant/50 relative iphone-frame mt-0 group">
+<div class="w-full h-full bg-black overflow-hidden relative">
+<img class="w-full h-full object-cover grayscale opacity-40 group-hover:opacity-100 group-hover:grayscale-0 transition-all duration-700 ease-out scale-105 group-hover:scale-100" data-alt="Mechanical keyboard" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSpoQLxr-HfPXNKCvSGTOhtZy2WlmXL7ZGjmNtYLtuQYq21EPnhRbY6ycYbk4Yp2BVAN_kAgZXOKHxyjusoW7daVe7dILAmO5hcW4oDa6vj_kr7wVmB_j0iaIrkFqXTlrZTQP3_xBJn-IawMzUBYRWHH-I7QpZq5QjEFCgqpAu1w28-13Sx43XfCA6KY3KTzN4oD9wOxslj17_1uQZcv_B0yKUEGqmD2jOYtKnFBL2EQzMVfsZu9Kx2rhAXRDh1m-pkuq75cIxSg"/>
+<div class="absolute bottom-6 left-6 right-6 glass-panel p-md transform translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
+<p class="text-label-caps font-label-caps text-primary mb-1">01_VUE_3_PATTERNS</p>
+<div class="w-8 h-0.5 bg-primary/30 group-hover:w-full transition-all duration-700"></div>
+</div>
+</div>
+</div>
+<!-- Frame 2 -->
+<div class="snap-center flex-shrink-0 w-[320px] aspect-[9/19.5] bg-surface-container/50 border border-outline-variant/50 relative iphone-frame mt-24 group">
+<div class="w-full h-full bg-black overflow-hidden relative">
+<img class="w-full h-full object-cover grayscale opacity-40 group-hover:opacity-100 group-hover:grayscale-0 transition-all duration-700 ease-out scale-105 group-hover:scale-100" data-alt="TypeScript code on laptop" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgGGOJnezJxl9MjdMcnV7bfmXUY4AERGhyrdiva06Ixct8SldV2EjQkdyUFrRf0fcY40MNpL2Cov2xPNWwlOXP61SKqr0-NawyUJ4y6iMbN8sXAej2AwleAR4luGNyUjd32EON0NqMO-Ibghv3hXjoZ0ZZEGQYTqqUoZkHPQL4ytRWPAHt1xmzt-3zGJzvZXVCXg9rRJCAjPZnIkdx2fy2xen-tgZL16lY6_qbjI3gHxoQIQUmH4B4uDBag_Grn6HU-tH7RMIXgg"/>
+<div class="absolute bottom-6 left-6 right-6 glass-panel p-md transform translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
+<p class="text-label-caps font-label-caps text-primary mb-1">02_TS_WIZARDRY</p>
+<div class="w-8 h-0.5 bg-primary/30 group-hover:w-full transition-all duration-700"></div>
+</div>
+</div>
+</div>
+<!-- Frame 3 -->
+<!-- Frame 4 -->
+</div>
+</section>
+<!-- Stats Ticker -->
+<section class="px-lg mb-24 max-w-7xl mx-auto w-full"><div class="flex items-center justify-between mb-lg"><h2 class="text-label-caps font-label-caps text-primary flex items-center gap-2"><span class="w-1 h-1 bg-primary"></span> ENCRYPTED_JOURNAL_V1</h2><a class="text-code-sm text-on-surface-variant/60 hover:text-primary transition-colors" href="#">VIEW_ALL_LOGS</a></div><div class="grid grid-cols-1 md:grid-cols-2 gap-lg"><div class="glass-panel p-lg group cursor-pointer hover:border-primary/40 transition-all"><div class="flex justify-between items-start mb-md"><span class="text-code-sm text-primary/60">2024.05.12</span><span class="text-code-sm text-on-surface-variant/40">08 MIN READ</span></div><h3 class="text-headline-sm text-on-surface mb-sm group-hover:text-primary transition-colors">Architecting Resilient Systems in Rust</h3><p class="text-body-sm text-on-surface-variant/70 leading-relaxed mb-md">Deep dive into memory safety patterns and high-concurrency architectures for modern cloud infrastructure.</p><div class="flex items-center gap-2 text-label-caps text-primary opacity-0 group-hover:opacity-100 transition-opacity">READ_LOG <span class="material-symbols-outlined text-sm">arrow_forward</span></div></div><div class="glass-panel p-lg group cursor-pointer hover:border-primary/40 transition-all"><div class="flex justify-between items-start mb-md"><span class="text-code-sm text-primary/60">2024.04.28</span><span class="text-code-sm text-on-surface-variant/40">05 MIN READ</span></div><h3 class="text-headline-sm text-on-surface mb-sm group-hover:text-primary transition-colors">The Aesthetics of Terminal-First Design</h3><p class="text-body-sm text-on-surface-variant/70 leading-relaxed mb-md">Exploring the intersection of brutalist UI and high-performance developer tools in the Obsidian ecosystem.</p><div class="flex items-center gap-2 text-label-caps text-primary opacity-0 group-hover:opacity-100 transition-opacity">READ_LOG <span class="material-symbols-outlined text-sm">arrow_forward</span></div></div></div></section><div class="w-full border-t border-outline-variant/20 bg-surface-container-lowest/80 backdrop-blur-sm py-4 overflow-hidden">
+<div class="flex whitespace-nowrap gap-xl items-center animate-ticker px-lg">
+<span class="text-code-sm font-code-sm text-on-surface-variant/70 flex items-center gap-2">
+<span class="w-1 h-1 bg-primary status-pulse"></span> [COMMITS: 2,405]
+            </span>
+<span class="text-code-sm font-code-sm text-on-surface-variant/70 flex items-center gap-2">
+<span class="w-1 h-1 bg-primary status-pulse"></span> [FOLLOWERS: 15K+]
+            </span>
+<span class="text-code-sm font-code-sm text-on-surface-variant/70 flex items-center gap-2">
+<span class="w-1 h-1 bg-primary status-pulse"></span> [SYSTEM: NOMINAL]
+            </span>
+<span class="text-code-sm font-code-sm text-on-surface-variant/70 flex items-center gap-2">
+<span class="w-1 h-1 bg-primary status-pulse"></span> [UPTIME: 99.9%]
+            </span>
+<span class="text-code-sm font-code-sm text-on-surface-variant/70 flex items-center gap-2">
+<span class="w-1 h-1 bg-primary status-pulse"></span> [REGION: ASIA_PACIFIC]
+            </span>
+<span class="text-code-sm font-code-sm text-on-surface-variant/70 flex items-center gap-2">
+<span class="w-1 h-1 bg-primary status-pulse"></span> [ACTIVE_THREADS: 64]
+            </span>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full px-lg py-xl flex flex-col gap-md border-t border-outline-variant/20 bg-surface-container-lowest">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-lg">
+<div class="flex flex-col gap-sm">
+<span class="text-code-sm font-code-sm text-primary font-bold tracking-widest">SYSTEM_LOG_v2.0.4</span>
+<span class="text-label-caps font-label-caps text-on-surface-variant/60">© 2024 OBSIDIAN_DEV_NETWORK</span>
+</div>
+<div class="flex flex-wrap gap-md">
+<a class="glass-panel text-on-surface font-code-sm px-md py-sm transition-all duration-300 hover:border-primary hover:text-primary" href="#">GitHub</a>
+<a class="glass-panel text-on-surface font-code-sm px-md py-sm transition-all duration-300 hover:border-primary hover:text-primary" href="#">LinkedIn</a>
+<a class="glass-panel text-on-surface font-code-sm px-md py-sm transition-all duration-300 hover:border-primary hover:text-primary" href="#">Instagram</a>
+</div>
+</div>
+<div class="mt-xl border-t border-outline-variant/20 pt-lg flex flex-col gap-sm">
+<div class="text-label-caps font-label-caps text-primary/80">COMMAND_CENTER_METRICS</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-md">
+<div class="flex flex-col gap-xs">
+<span class="text-code-sm font-code-sm text-on-surface-variant/50">status: <span class="text-primary">active_link</span></span>
+<span class="text-code-sm font-code-sm text-on-surface-variant/50">coord: 28.6139° N</span>
+</div>
+<div class="flex flex-col gap-xs">
+<span class="text-code-sm font-code-sm text-on-surface-variant/50">protocol: secure_v4</span>
+<span class="text-code-sm font-code-sm text-on-surface-variant/50">coord: 77.2090° E</span>
+</div>
+<div class="flex flex-col gap-xs">
+<span class="text-code-sm font-code-sm text-on-surface-variant/50">encoding: raw_utf8</span>
+<span class="text-code-sm font-code-sm text-on-surface-variant/50">host: JS_NODE_MAIN</span>
+</div>
+<div class="flex flex-col gap-xs">
+<span class="text-code-sm font-code-sm text-on-surface-variant/50">env: stage_live</span>
+<span class="text-code-sm font-code-sm text-on-surface-variant/50">build: kernel_2.4.x</span>
+</div>
+</div>
+</div>
+</footer>
+<style>
+    @keyframes ticker {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+    }
+    .animate-ticker {
+        display: flex;
+        width: fit-content;
+        animation: ticker 40s linear infinite;
+    }
+    .animate-ticker:hover {
+        animation-play-state: paused;
+    }
+</style>
+<script>
+    const frames = document.querySelectorAll('.iphone-frame');
+    frames.forEach(frame => {
+        frame.addEventListener('mousemove', (e) => {
+            const rect = frame.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            frame.style.setProperty('--mouse-x', `${x}px`);
+            frame.style.setProperty('--mouse-y', `${y}px`);
+        });
+    });
+</script>
+</body></html>
