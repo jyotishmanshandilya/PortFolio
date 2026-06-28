@@ -1,45 +1,76 @@
 import ButtonWithIcon from "@/components/ui/button-with-icon";
+import { TiltCard } from "@/components/ui/be-ui-tilt-card";
+import { Highlight } from "@/components/ui/hero-highlight";
+import type { ReactNode } from "react";
 
-const projects = [
+type Project = {
+  id: string;
+  name: string;
+  tagline: ReactNode;
+  description: ReactNode;
+  tech: string[];
+  status: string;
+  type: string;
+  link: null;
+};
+
+const projects: Project[] = [
   {
     id: "01",
     name: "JobSwipe",
-    tagline: "Job discovery platform targeting India-based roles",
-    description:
-      "Automated aggregation system that discovers Greenhouse-hosted company boards via Google Custom Search, validates India-specific listings, and extracts years-of-experience from job descriptions using HTML parsing and regex.",
-    tech: [
-      "Java",
-      "Spring Boot",
-      "PostgreSQL",
-      "Docker",
-      "Google CSE API",
-      "Greenhouse API",
-      "JWT Auth",
-    ],
+    tagline: "India-first job discovery engine built on Greenhouse.",
+    description: (
+      <>
+        Aggregates job listings from{" "}
+        <Highlight delay={0.4}>Greenhouse-hosted boards</Highlight>, filters for{" "}
+        <Highlight delay={0.5}>India-based roles</Highlight>, and surfaces them
+        in one place. Runs scheduled scrapers with{" "}
+        <Highlight delay={0.6}>Google Custom Search</Highlight>, extracts
+        years-of-experience from job descriptions via regex + JSoup, and stores
+        everything in PostgreSQL with JWT-based auth.
+      </>
+    ),
+    tech: ["Java", "Spring Boot", "PostgreSQL", "Greenhouse API", "JWT Auth"],
     status: "ACTIVE",
-    type: "BACKEND_SYSTEM",
+    type: "BACKEND",
     link: null,
   },
   {
     id: "02",
-    name: "DASCII",
-    tagline: "The marketing agency I ran as a college sidequest",
-    description:
-      "Built and ran a design and microfrontend agency in college — worked with real clients including Godrej and House of Shafaq. Handled everything from brand identity to production deployments. Shut it down when I graduated. No regrets.",
-    tech: ["Next.js", "Microfrontends", "Design Systems", "Branding", "TypeScript"],
-    status: "ALUMNI",
-    type: "AGENCY",
+    name: "This site",
+    tagline: "Dark terminal aesthetic. Fast by default.",
+    description: (
+      <>
+        Built with <Highlight delay={0.4}>Next.js 16</Highlight> App Router,{" "}
+        <Highlight delay={0.5}>React 19</Highlight>, and{" "}
+        <Highlight delay={0.6}>Tailwind v4</Highlight>. Uses Supabase for the
+        blog backend, @paper-design/shaders-react for the dithering hero effect,
+        and framer-motion for everything that moves.{" "}
+        <Highlight delay={0.7}>Obsidian-inspired</Highlight> design system with
+        a strict dark palette.
+      </>
+    ),
+    tech: ["Next.js 16", "React 19", "Tailwind v4", "Supabase", "TypeScript"],
+    status: "LIVE",
+    type: "FULLSTACK",
     link: null,
   },
   {
     id: "03",
-    name: "Portfolio Website",
-    tagline: "This site — Obsidian high-contrast dark design system",
-    description:
-      "Personal portfolio built with Next.js 16, React 19, and Tailwind v4. Implements the Obsidian design system: near-black surfaces, violet accents, and terminal-inspired aesthetics.",
-    tech: ["Next.js 16", "React 19", "Tailwind v4", "TypeScript"],
-    status: "LIVE",
-    type: "WEB",
+    name: "DASCII",
+    tagline: "The marketing agency I ran as a college sidequest",
+    description: (
+      <>
+        Built and ran a design and microfrontend agency in college — worked with
+        real clients including <Highlight delay={0.4}>Godrej</Highlight> and{" "}
+        <Highlight delay={0.5}>House of Shafaq</Highlight>. Handled everything
+        from brand identity to production deployments. Shut it down when I
+        graduated. No regrets.
+      </>
+    ),
+    tech: ["Next.js", "Microfrontends", "Design Systems", "Branding", "TypeScript"],
+    status: "ALUMNI",
+    type: "AGENCY",
     link: null,
   },
 ];
@@ -62,11 +93,12 @@ export default function Projects() {
             BUILD_LOG
           </p>
           <h1 className="text-4xl md:text-6xl font-bold text-on-surface tracking-tight leading-none mb-4">
-            ~/projects
+            Things I built.
           </h1>
           <p className="text-base text-on-surface-variant max-w-lg leading-relaxed">
-            Things I&apos;ve built, shipped, and learned from. Backend systems,
-            a college agency, and the portfolio you&apos;re looking at right now.
+            Side projects, experiments, and tools — mostly{" "}
+            <Highlight delay={0.4}>backend-heavy</Highlight>, occasionally a
+            frontend that doesn&apos;t look like Bootstrap.
           </p>
         </div>
       </section>
@@ -75,7 +107,7 @@ export default function Projects() {
       <section className="px-6 pb-24 max-w-7xl mx-auto w-full">
         <div className="flex flex-col gap-6">
           {projects.map((project) => (
-            <article
+            <TiltCard
               key={project.id}
               className="bg-black/30 backdrop-blur-md border border-white/8 rounded-xl hover:border-white/20 transition-colors duration-300 p-6 md:p-8 group"
             >
@@ -120,7 +152,7 @@ export default function Projects() {
                   </span>
                 ))}
               </div>
-            </article>
+            </TiltCard>
           ))}
         </div>
       </section>

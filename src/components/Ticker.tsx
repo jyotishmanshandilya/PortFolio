@@ -1,10 +1,10 @@
 const stats = [
-  "COMMITS: 2,400+",
-  "FOLLOWERS: 15K+",
-  "SYSTEM: NOMINAL",
-  "UPTIME: 99.9%",
-  "REGION: ASIA_PACIFIC",
-  "ACTIVE_THREADS: 64",
+  "SOFTWARE ENGINEER",
+  "OPEN TO GOOD CONVERSATIONS",
+  "@JYOTI_CODES",
+  "BANGALORE, IN",
+  "OUTCOMES®",
+  "BUILDING IN PUBLIC",
 ];
 
 export default function Ticker() {

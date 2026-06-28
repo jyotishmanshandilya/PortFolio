@@ -4,7 +4,7 @@ import "./globals.css";
 import NavBar from "@/components/NavBar";
 import Ticker from "@/components/Ticker";
 import Footer from "@/components/Footer";
-import InteractiveNeuralVortex from "@/components/ui/interactive-neural-vortex-background";
+import { GlobalHeroHighlight } from "@/components/ui/hero-highlight";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
 const spaceGrotesk = Space_Grotesk({
@@ -34,9 +34,9 @@ export default function RootLayout({
       className={`${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
     >
       <body className="min-h-screen flex flex-col text-on-surface antialiased font-sans bg-black">
-        <InteractiveNeuralVortex />
+        <GlobalHeroHighlight />
         <NavBar />
-        <main className="relative flex-1 pt-14">{children}</main>
+        <main className="relative z-[2] flex-1 pt-14">{children}</main>
         <Ticker />
         <Footer />
         <SpeedInsights />
