@@ -5,6 +5,7 @@ import NavBar from "@/components/NavBar";
 import Ticker from "@/components/Ticker";
 import Footer from "@/components/Footer";
 import InteractiveNeuralVortex from "@/components/ui/interactive-neural-vortex-background";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
@@ -38,6 +39,7 @@ export default function RootLayout({
         <main className="relative flex-1 pt-14">{children}</main>
         <Ticker />
         <Footer />
+        <SpeedInsights />
       </body>
     </html>
   );
