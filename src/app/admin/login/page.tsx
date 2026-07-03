@@ -7,7 +7,7 @@ export default function LoginPage() {
   const [state, action, pending] = useActionState(login, undefined)
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#09090b] px-4">
+    <div className="flex-1 flex items-center justify-center px-4">
       <div className="w-full max-w-sm">
         <div className="mb-8">
           <p className="font-mono text-xs text-[#71717a] mb-1">~/admin</p>
@@ -31,7 +31,6 @@ export default function LoginPage() {
               type="email"
               autoComplete="email"
               required
-              defaultValue="admin@admin.com"
               className="w-full bg-[#0f0f12] border border-[#27272a] rounded-lg px-4 py-2.5 text-white text-sm placeholder:text-[#52525b] focus:outline-none focus:border-[#f08c00] transition-colors"
             />
           </div>

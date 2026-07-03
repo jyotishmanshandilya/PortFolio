@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import NavBar from "@/components/NavBar";
-import Ticker from "@/components/Ticker";
-import Footer from "@/components/Footer";
+import FooterSection from "@/components/FooterSection";
 import { GlobalHeroHighlight } from "@/components/ui/hero-highlight";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
@@ -37,8 +36,7 @@ export default function RootLayout({
         <GlobalHeroHighlight />
         <NavBar />
         <main className="relative z-[2] flex-1 pt-14">{children}</main>
-        <Ticker />
-        <Footer />
+        <FooterSection />
         <SpeedInsights />
       </body>
     </html>

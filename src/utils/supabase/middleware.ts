@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { type NextRequest, NextResponse } from "next/server";
+import { ADMIN_EMAIL } from "@/utils/admin";
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!;
@@ -27,11 +28,13 @@ export const updateSession = async (request: NextRequest) => {
   // Refresh session so it doesn't expire mid-visit
   const { data: { user } } = await supabase.auth.getUser();
 
-  // Guard /admin routes — redirect to login if not authenticated
+  // Guard /admin routes — only the admin account gets in, not just any
+  // authenticated Supabase user
+  const isAdmin = user?.email === ADMIN_EMAIL;
   if (
     request.nextUrl.pathname.startsWith("/admin") &&
     !request.nextUrl.pathname.startsWith("/admin/login") &&
-    !user
+    !isAdmin
   ) {
     const loginUrl = request.nextUrl.clone();
     loginUrl.pathname = "/admin/login";

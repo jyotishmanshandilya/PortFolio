@@ -2,6 +2,7 @@
 
 import { createClient } from '@/utils/supabase/server'
 import { redirect } from 'next/navigation'
+import { ADMIN_EMAIL } from '@/utils/admin'
 
 export type LoginState = { error: string } | undefined
 
@@ -10,11 +11,15 @@ export async function login(
   formData: FormData
 ): Promise<LoginState> {
   const supabase = await createClient()
-  const { error } = await supabase.auth.signInWithPassword({
+  const { data, error } = await supabase.auth.signInWithPassword({
     email: formData.get('email') as string,
     password: formData.get('password') as string,
   })
   if (error) return { error: 'Invalid email or password.' }
+  if (data.user?.email !== ADMIN_EMAIL) {
+    await supabase.auth.signOut()
+    return { error: 'Invalid email or password.' }
+  }
   redirect('/admin')
 }
 

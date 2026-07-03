@@ -14,7 +14,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           </button>
         </form>
       </header>
-      <main className="flex-1">{children}</main>
+      <main className="flex-1 flex flex-col">{children}</main>
     </div>
   )
 }
